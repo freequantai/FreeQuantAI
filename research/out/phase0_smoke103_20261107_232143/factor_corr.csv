@@ -1,0 +1,6 @@
+﻿因子,MOM,VOL,QLT,VAL,LIQ
+MOM,1.0,,,,
+VOL,,1.0,,,
+QLT,,,1.0,,
+VAL,,,,1.0,
+LIQ,,,,,1.0

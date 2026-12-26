@@ -1,0 +1,35 @@
+# Copyright https://aquantai.hongsu.top/
+
+# ---------------------------------------------------------------- 虚拟环境与字节码
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+
+# ---------------------------------------------------------------- 密钥（第五章 / 第十五章）
+# API Key 只从环境变量读，任何情况下都不落盘。
+.env
+*.key
+
+# ---------------------------------------------------------------- 运行时产物
+logs/
+reports/
+data_store/
+*.db
+*.db-wal
+*.db-shm
+
+# ---------------------------------------------------------------- 研究侧数据缓存
+# 行情缓存 308 MB、财务 8.6 MB，属于"可重新取到的中间结果"，不进版本库。
+# 第零阶段的报告产物（research/out/phase0_*/summary.md）相反是**证据**，
+# 必须保留——它们能被复核，重跑一次不等于同一份东西。
+research/cache/
+research/out/*.parquet
+research/out/_diag_*.parquet
+research/out/phase0_*/equity.csv
+research/out/phase0_*/trades.csv
+
+# ---------------------------------------------------------------- 手机端构建产物
+mobile/build/
+mobile/.dart_tool/

@@ -1,0 +1,6 @@
+﻿因子,IC,IC_IR,IC_t,IC>0 占比,RankIC,半衰期(日),样本天数,IC 达标,RankIC 达标,结论
+MOM,,,,,,,0,False,False,不达标
+VOL,,,,,,,0,False,True,不达标
+QLT,,,,,,,0,False,True,不达标
+VAL,,,,,,,0,False,True,不达标
+LIQ,,,,,,,0,False,True,不达标

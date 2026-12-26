@@ -1,0 +1,39 @@
+# Copyright https://aquantai.hongsu.top/
+
+# AQuantAI 2.0 运行期依赖（第三章技术选型）。
+#
+# 版本全部钉死：第三章明确要求"所有依赖固定经过测试的版本，避免第三方库升级
+# 造成程序异常"。升级任何一个版本都要重跑 tests/，并把结果记进规格第十九章。
+#
+# 解释器：Python 3.12。
+
+# ---- 数据处理 ----
+pandas==3.1.1
+numpy==2.5.4
+pyarrow==26.0.1        # parquet 读写
+
+# ---- 交易所历 / 时区 ----
+tzdata==2026.6         # Windows 没有系统 tzdata，zoneinfo 靠它解析 Asia/Shanghai
+
+# ---- 配置 ----
+PyYAML==6.0.3
+
+# ---- 手机端只读接口 / 测试 ----
+starlette==1.11.2
+uvicorn==0.58.0
+requests==2.34.2
+
+# ---- 测试 ----
+pytest==9.0.1
+
+# ---- 界面（第十二章，第一阶段末已接入）----
+# 1.67.0 与 plotly 7.1.0 都不想动 pandas：装完后 pandas 仍是 3.1.1、numpy 2.5.4。
+# 若某天升级 streamlit 要求 pandas<3，宁可钉住旧版 streamlit——第零阶段的全部
+# 研究结果都是在 pandas 3.x 上跑出来的，换版本等于换一套结果。
+streamlit==1.67.0
+plotly==7.1.0
+
+# 以下是后续阶段才需要的依赖，现在**故意不装**——装了就会有人顺手用上，
+# 而第一章的定位是"先把数据与撮合跑通，再做界面"。需要时按阶段解注释：
+#
+# APScheduler==3.11.0   # 第十三章定时任务（只在 main.py 里起）

@@ -1,0 +1,80 @@
+<!-- Copyright https://aquantai.hongsu.top/ -->
+
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- 一个读权限：读自己的接口。没有存储/相机/定位，也没有任何写路径。 -->
+    <uses-permission android:name="android.permission.INTERNET"/>
+
+    <!-- 调仓日提醒用的四个权限，别的都不申请：
+         POST_NOTIFICATIONS      13 起要运行时授权，没给就发不出通知（界面上会照实说）
+         SCHEDULE_EXACT_ALARM    12 起"精确闹钟"是单独权限，14 起默认不给，要用户自己开；
+                                 没开就退到 setAndAllowWhileIdle，会晚几分钟到十几分钟
+         RECEIVE_BOOT_COMPLETED  重启后把两条闹钟重排，否则只在装完那次有效
+         VIBRATE                 通知震动 -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM"/>
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+    <uses-permission android:name="android.permission.VIBRATE"/>
+
+    <application
+        android:label="AQuantAI"
+        android:name="${applicationName}"
+        android:icon="@mipmap/ic_launcher"
+        android:usesCleartextTraffic="true">
+        <!-- usesCleartextTraffic 是刻意的：接口是 Tailscale/WireGuard 组网里的明文 HTTP
+             （10.0.2.2 或 100.x.y.z）。组网本身已经加密，这里再套一层自签证书只会
+             让手机端多一个装证书的步骤，并不能多出安全。要上公网时必须改成 HTTPS 并关掉这个开关。 -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:taskAffinity=""
+            android:theme="@style/LaunchTheme"
+            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode"
+            android:hardwareAccelerated="true"
+            android:windowSoftInputMode="adjustResize">
+            <!-- Specifies an Android theme to apply to this Activity as soon as
+                 the Android process has started. This theme is visible to the user
+                 while the Flutter UI initializes. After that, this theme continues
+                 to determine the Window background behind the Flutter UI. -->
+            <meta-data
+              android:name="io.flutter.embedding.android.NormalTheme"
+              android:resource="@style/NormalTheme"
+              />
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+        <!-- 到点那一下的接收端：只发一条通知，不联网、不改任何状态。 -->
+        <receiver
+            android:name=".ReminderReceiver"
+            android:exported="false"/>
+        <!-- 重启/换时区/装新版本后把闹钟重排。系统广播，所以 exported 必须是 true。 -->
+        <receiver
+            android:name=".BootReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED"/>
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED"/>
+                <action android:name="android.intent.action.TIME_SET"/>
+                <action android:name="android.intent.action.TIMEZONE_CHANGED"/>
+            </intent-filter>
+        </receiver>
+        <!-- Don't delete the meta-data below.
+             This is used by the Flutter tool to generate GeneratedPluginRegistrant.java -->
+        <meta-data
+            android:name="flutterEmbedding"
+            android:value="2" />
+    </application>
+    <!-- Required to query activities that can process text, see:
+         https://developer.android.com/training/package-visibility and
+         https://developer.android.com/reference/android/content/Intent#ACTION_PROCESS_TEXT.
+
+         In particular, this is used by the Flutter engine in io.flutter.plugin.text.ProcessTextPlugin. -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.PROCESS_TEXT"/>
+            <data android:mimeType="text/plain"/>
+        </intent>
+    </queries>
+</manifest>

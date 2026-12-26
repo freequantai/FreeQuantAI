@@ -1,0 +1,115 @@
+﻿# Copyright https://aquantai.hongsu.top/
+
+.\.venv\Scripts\python.exe : test_missing_before_first_announcement (__main__.TestAsOf.test_missing_before_first_announ
+cement)
+所在位置 行:1 字符: 169
++ ... TEXITCODE"; .\.venv\Scripts\python.exe research\test_invariants.py 2> ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (test_missing_be...t_announcement):String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+首次公告之前必须是 NaN，不能被 0 或均值填充（7.4.3 禁止均值填充）。 ... ok
+test_no_lookahead (__main__.TestAsOf.test_no_lookahead) ... ok
+test_unknown_code_is_all_nan (__main__.TestAsOf.test_unknown_code_is_all_nan) ... ok
+test_all_profitable_returns_inf (__main__.TestBreakeven.test_all_profitable_returns_inf)
+整条网格都盈利时返回 inf，报告写成"> 0.60%"而不是 0.60%。 ... ok
+test_linear_interpolation (__main__.TestBreakeven.test_linear_interpolation)
+盈亏平衡成本用相邻点插值。10% → 2% → -6%，零点在 0.20% 与 0.30% 之间。 ... ok
+test_failed_write_keeps_previous_file (__main__.TestCacheIO.test_failed_write_keeps_previous_file) ... ok
+test_write_table_roundtrip_leaves_no_tmp (__main__.TestCacheIO.test_write_table_roundtrip_leaves_no_tmp) ... ok
+test_amount_threshold_is_in_wan_yuan (__main__.TestEligibility.test_amount_threshold_is_in_wan_yuan)
+成交额阈值 5,000 万元的单位是"万元"，不是"元"。 ... ok
+test_star_board_is_excluded (__main__.TestEligibility.test_star_board_is_excluded)
+7.2：股票池只含沪深主板 + 创业板，科创板 688 不进结果。 ... ok
+test_matches_compounded_uniform_growth (__main__.TestEqualWeightBenchmark.test_matches_compounded_uniform_growth)
+两只股票每日都涨 1%，等权基准净值必须精确等于 1.01^(n-1)。 ... ok
+test_suspended_stock_does_not_break_mean (__main__.TestEqualWeightBenchmark.test_suspended_stock_does_not_break_mean)
+某只票停牌（价格为 NaN）时，当日只对可交易的那几只求均值。 ... ok
+test_mom_window_and_skip (__main__.TestFactorDefinitions.test_mom_window_and_skip)
+MOM = P(t-skip) / P(t-skip-window) - 1，方向必须是"涨得多得分高"。 ... ok
+test_val_direction (__main__.TestFactorDefinitions.test_val_direction)
+VAL：同样的 EPS/BPS，价格越低（越便宜）得分越高。 ... ok
+test_vol_sign (__main__.TestFactorDefinitions.test_vol_sign)
+VOL 是负向因子：波动大的得分低。 ... ok
+test_present_even_when_nothing_is_evaluable (__main__.TestFailureSection.test_present_even_when_nothing_is_evaluable) .
+.. ok
+test_present_with_benchmark_and_counts_beta_hedgeable (__main__.TestFailureSection.test_present_with_benchmark_and_coun
+ts_beta_hedgeable) ... ok
+test_present_without_benchmark_and_uses_absolute_loss (__main__.TestFailureSection.test_present_without_benchmark_and_u
+ses_absolute_loss) ... ok
+test_blacklist_waits_instead_of_dying (__main__.TestLoginPatience.test_blacklist_waits_instead_of_dying)
+      登录失败（10001011 黑名单用户，请与管理员联系），5 分钟后重试（第 3 次；截止还剩 2.0 小时）
+      登录失败（10001011 黑名单用户，请与管理员联系），10 分钟后重试（第 4 次；截止还剩 2.0 小时）
+      登录失败（10001011 黑名单用户，请与管理员联系），20 分钟后重试（第 5 次；截止还剩 2.0 小时）
+      登录失败（10001011 黑名单用户，请与管理员联系），30 分钟后重试（第 6 次；截止还剩 2.0 小时）
+      登录成功（第 7 次尝试）
+封禁期内的连续失败不算故障：给了等待预算就必须一直试到成功。 ... ok
+test_deadline_stops_the_waiting (__main__.TestLoginPatience.test_deadline_stops_the_waiting)
+预算耗尽必须停：无限等会让一个被封的账号永远占着这台机器的流水线。 ... ok
+test_no_budget_still_gives_up (__main__.TestLoginPatience.test_no_budget_still_gives_up)
+没给预算（--login-wait 0）时保持旧行为：试三次就报错退出。 ... ok
+test_non_overlapping (__main__.TestQuantiles.test_non_overlapping)
+16.4：分位数组合必须非重叠，否则同一段收益被重复计入、年化虚高。 ... ok
+test_neutralize_single_industry_is_identity (__main__.TestRanks.test_neutralize_single_industry_is_identity)
+只有一个行业时，减去行业均值不改变组内顺序，结果应与普通排名一致。 ... ok
+test_rank_matrix_excludes_ineligible (__main__.TestRanks.test_rank_matrix_excludes_ineligible) ... ok
+test_rank_matrix_one_is_best (__main__.TestRanks.test_rank_matrix_one_is_best) ... ok
+test_shuffle_preserves_row_distribution (__main__.TestRanks.test_shuffle_preserves_row_distribution)
+因子打乱对照必须保持每日截面分布不变，只打乱对应关系。 ... ok
+test_excess_stats_beta_of_benchmark_with_itself_is_one (__main__.TestReporting.test_excess_stats_beta_of_benchmark_with
+_itself_is_one)
+策略净值 == 基准净值：贝塔 1、阿尔法 0、超额 0、超额回撤 0。 ... ok
+test_excess_stats_without_benchmark_keeps_absolute_only (__main__.TestReporting.test_excess_stats_without_benchmark_kee
+ps_absolute_only) ... ok
+test_industry_tilt_shares_sum_to_one (__main__.TestReporting.test_industry_tilt_shares_sum_to_one) ... ok
+test_trade_stats_basics (__main__.TestReporting.test_trade_stats_basics) ... ok
+test_trade_stats_concentration_uses_top_five_percent (__main__.TestReporting.test_trade_stats_concentration_uses_top_fi
+ve_percent)
+4 笔时 5% 向上取整是 1 笔：占比 = 最好那一笔 ÷ 正贡献之和。 ... ok
+test_trade_stats_counts_exit_reasons (__main__.TestReporting.test_trade_stats_counts_exit_reasons) ... ok
+test_trade_stats_drop_best_five_is_arithmetic (__main__.TestReporting.test_trade_stats_drop_best_five_is_arithmetic)
+剔除最好 5 笔 = 总收益 \u2212 前五笔贡献之和，再年化。口径写死在这里。 ... ok
+test_yearly_results_attributes_trades_by_exit_day (__main__.TestReporting.test_yearly_results_attributes_trades_by_exit
+_day) ... ok
+test_yearly_results_does_not_steal_across_years (__main__.TestReporting.test_yearly_results_does_not_steal_across_years
+)
+逐年收益取年内首末净值。跨年那一天不计入任何一年， ... ok
+test_min_obs_gate (__main__.TestRowCorr.test_min_obs_gate)
+截面不足 min_obs 时不出数——宁可缺，也不能用小截面凑一个 IC。 ... ok
+test_spearman_robust_to_monotone_rescale (__main__.TestRowCorr.test_spearman_robust_to_monotone_rescale)
+IC 与 RankIC 的差别来源：单调但非线性的变换。Pearson 被拉伸，Spearman 不受影响。 ... ok
+test_annual_from_close_matches_total (__main__.TestSegments.test_annual_from_close_matches_total)
+250 个交易日涨 10% 就是年化 10%。这条钉住年化的分母，不然分段表里的 ... ok
+test_excess_equals_strategy_minus_benchmark (__main__.TestSegments.test_excess_equals_strategy_minus_benchmark) ... ok
+test_narrow_pool_voids_the_segment (__main__.TestSegments.test_narrow_pool_voids_the_segment)
+16.1：宽度骤降是数据缺失，不是因子失效——必须在报告里标出来， ... ok
+test_short_segments_still_get_a_row (__main__.TestSegments.test_short_segments_still_get_a_row) ... ok
+test_annual_cost_is_a_ratio_not_a_sum (__main__.TestSimulate.test_annual_cost_is_a_ratio_not_a_sum)
+成本口径：净值涨了 8 倍也不能让年化成本跟着涨 8 倍（按比例累加）。 ... ok
+test_cost_monotone (__main__.TestSimulate.test_cost_monotone)
+成本越高，净收益不能更高。这是回测的定义级不变量。 ... ok
+test_defaults_track_config (__main__.TestSimulate.test_defaults_track_config)
+默认参数必须来自 config，不能有第二份藏在函数体里的常数。 ... ok
+test_exposure_reduces_positions (__main__.TestSimulate.test_exposure_reduces_positions)
+7.8：降档靠"少买一只"实现，所以档位低时成交笔数应更少。 ... ok
+test_never_holds_the_same_stock_twice (__main__.TestSimulate.test_never_holds_the_same_stock_twice)
+同一只票不能被买进两个仓位。 ... ok
+test_always_buying_the_big_one_is_plus_one_sigma (__main__.TestSizeExposure.test_always_buying_the_big_one_is_plus_one_
+sigma) ... ok
+test_always_buying_the_small_one_is_minus_one_sigma (__main__.TestSizeExposure.test_always_buying_the_small_one_is_minu
+s_one_sigma) ... ok
+test_balanced_picks_have_no_exposure (__main__.TestSizeExposure.test_balanced_picks_have_no_exposure) ... ok
+test_missing_share_count_is_not_zero_market_cap (__main__.TestSizeExposure.test_missing_share_count_is_not_zero_market_
+cap)
+股本缺（NaN）时该笔不进样本；若当成 0，市值取对数会得到 -inf。 ... ok
+test_thin_cross_section_is_skipped (__main__.TestSizeExposure.test_thin_cross_section_is_skipped)
+截面太窄时 z 分数没有意义，宁可不出数字，也不能出一个 3 只股票的结论。 ... ok
+test_extreme_drop_tier (__main__.TestTiming.test_extreme_drop_tier)
+跌破均线且 20 日跌幅超过 12% 时进极端档。 ... ok
+test_no_lookahead_on_ma_cross (__main__.TestTiming.test_no_lookahead_on_ma_cross)
+跌破均线当天仍按前一日信号执行（满仓），次日才降档。 ... ok
+
+----------------------------------------------------------------------
+Ran 52 tests in 0.403s
+
+OK

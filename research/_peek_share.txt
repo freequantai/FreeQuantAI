@@ -1,0 +1,9 @@
+﻿# Copyright https://aquantai.hongsu.top/
+
+login failed!
+login rc 10001011 黑名单用户，请与管理员联系
+2010 4 empty 10001011 黑名单用户，请与管理员联系
+2015 4 empty 10001011 黑名单用户，请与管理员联系
+2024 4 empty 10001011 黑名单用户，请与管理员联系
+2025 2 empty 10001011 黑名单用户，请与管理员联系
+logout failed!

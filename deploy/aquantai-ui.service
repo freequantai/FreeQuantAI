@@ -1,0 +1,28 @@
+# Copyright https://aquantai.hongsu.top/
+
+# 只读界面。装到 /etc/systemd/system/aquantai-ui.service，然后
+#   systemctl daemon-reload && systemctl enable --now aquantai-ui
+#
+# 三个要点：
+#   1. 只绑 127.0.0.1——这台机器的 iptables 是 ACCEPT 全通，绑 0.0.0.0 就是裸奔。
+#      从家里看：ssh -L 8501:127.0.0.1:8501 root@<服务器>
+#   2. AQUANT_CONFIG 指到纸面盘那份配置：基线 config.yaml 与它差着
+#      size_rule（floor）、limit_orders、corporate_action、slippage 四项，
+#      拿基线的配置去解释纸面盘的账，预算格数会对不上。
+#   3. 界面是只读的（2.3 两进程模型），它不写库，写库的只有 cron 那一条。
+[Unit]
+Description=AQuantAI paper book UI (read-only)
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/aquantai
+Environment=AQUANT_CONFIG=/opt/aquantai/data_store/paper.yaml
+Environment=STREAMLIT_BROWSER_GATHER_USAGE_STATS=false
+ExecStart=/opt/aquantai/.venv/bin/python -m streamlit run app.py \
+    --server.address 127.0.0.1 --server.port 8501 --server.headless true
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

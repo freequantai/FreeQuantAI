@@ -1,0 +1,19 @@
+# Copyright https://aquantai.hongsu.top/
+
+# 装法：crontab -e，把下面两行贴进去（root 的 crontab）。
+#
+# 与 Windows 那台的对应关系：
+#   家里：schtasks「AQuantAI 纸面盘」，19:00 起每 30 分钟一次、到 22:30，外加 23:00 兜一次
+#   这里：19:00 19:30 20:00 20:30 21:00 21:30 22:00 22:30 + 23:00 = 9 次，同一个窗口
+#
+# 幂等靠 paper_day.py 的 --skip-if-done：当天账簿已经推进过就静默退出，
+# 所以 9 次里有 8 次是空跑。这一步不能省——取数是要花配额和时间的。
+#
+# 时区必须是 Asia/Shanghai（timedatectl set-timezone Asia/Shanghai），否则 19:00 是 UTC 的 19:00。
+#
+# 装之前先确认内存：这台链的 append_prices 实测峰值 3,065 MB，`--status` 也要 1,893 MB。
+# 内存 < 4 GB 时不要装这两行——每天被杀一次，还会把 v2ray/caddy 送进 OOM killer 的候选。
+# 先装界面（只读、300 MB）做影子验证，升配后再回来取消这四行的注释：
+#
+# */30 19-22 * * * /opt/aquantai/bin/paper_day.sh >> /opt/aquantai/logs/paper/cron.log 2>&1
+# 0 23 * * * /opt/aquantai/bin/paper_day.sh >> /opt/aquantai/logs/paper/cron.log 2>&1

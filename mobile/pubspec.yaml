@@ -1,0 +1,22 @@
+# Copyright https://aquantai.hongsu.top/
+
+name: aquant_mobile
+description: AQuantAI 手机端（只读：净值、持仓成交、运行状态、日报）
+publish_to: 'none'
+version: 0.1.0+1
+
+# 刻意不引任何第三方包：接口只有 GET + JSON，dart:io 够用。
+# 依赖越少，pub 拉包与 Gradle 解析要过的网络就越少——这条链路实测只有 0.3 MB/s。
+environment:
+  sdk: '>=3.5.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true
